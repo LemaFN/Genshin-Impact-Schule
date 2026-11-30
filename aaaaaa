@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Genshin by Lema - Seite 2</title>
+</head>
+<body>
+
+<h1>Willkommen auf Seite 2:</h1>
+<h2>Die Allgemeine Welt und Lore von Teyvat</h2>
+
+<p>Teyvat ist eine fantastische Welt, die von den sieben Archons regiert wird. Jede Nation repräsentiert ein bestimmtes Element und wird von einer eigenen Philosophie und Kultur geprägt.</p>
+
+<p>Die Reise beginnt traditionell in <mark>Mondstadt</mark>, der Stadt der Freiheit und des Weins, die vom Anemo-Archon Barbatos beschützt wird. Doch die Freiheit hat ihre Schattenseiten, wenn die Fatui oder Monster lauern.</p>
+
+<p>Weiter geht es nach <mark>Liyue</mark>, dem Reich der Verträge und des Handels, das vom Geo-Archon Rex Lapis angeführt wird. Hier dreht sich alles um Verträge, Geschichte und den ewigen Kreislauf von Handel und Tradition.</p>
+
+<p>In <mark>Inazuma</mark> herrscht die ewige Unbeweglichkeit. Die Elektro-Archonin strebte lange Zeit nach einer absolut unveränderlichen Ewigkeit, abgeschottet vom Rest der Welt durch ein gefährliches Sturmgelände.</p>
+
+<p>Mit <mark>Sumeru</mark> betritt man das Land der Weisheit und des Wissens, in dem die Akademie regiert und das Bewusstsein der Menschen streng überwacht wird, bis der <mark>Traveler</mark> das System von Grund auf reformiert.</p>
+
+<p>Das feurige <mark>Natlan</mark> ist der Ort des Krieges und des ständigen Kampfes gegen den Abgrund. Die Menschen hier leben in tiefem Zusammenhalt und schöpfen ihre Kraft aus dem ewigen Kreislauf von Leben und Opferbereitschaft.</p>
+
+<p>Im Hintergrund aller Nationen zieht die geheimnisvolle Organisation der <mark>Fatui</mark> ihre Fäden, gesteuert von der mysteriösen Zarin aus dem eisigen <mark>Snezhnaya</mark>, um letztlich die himmlischen Prinzipien herauszufordern.</p>
+
+<div class="gold-box">
+  Das war ein kleiner Einblick in die allgemeine Lore von Teyvat... Mehr erfährst du direkt im Spiel oder im <a href="[https://genshin-impact.fandom.com/de/wiki/Genshin_Impact_Wiki](https://genshin-impact.fandom.com/de/wiki/Genshin_Impact_Wiki)">Genshin Wiki</a>
+</div>
+
+<style>
+  body {
+    background-color: #121212;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  .gold-box {
+    border: 3px solid #D4AF37; 
+    padding: 20px;
+    border-radius: 8px; 
+    margin-top: 30px;
+  }
+  mark {
+    background-color: #D4AF37;
+    color: #121212;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  a {
+    color: #D4AF37;
+  }
+</style>
+
+</body>
+</html>
