@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deutsch-Trainer Pro: Pronomen, Wortarten & Satzglieder</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --accent: #7c3aed;
+      --accent-bg: #ede9fe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 16px 16px 115px 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 12px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .question {
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: #0f172a;
+      background: #e0e7ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .pronoun-tag {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    select, input[type="text"] {
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      margin: 3px 2px;
+      background: #fff;
+    }
+
+    input[type="text"] {
+      width: 115px;
+    }
+
+    .cloze-text {
+      line-height: 2.3;
+      font-size: 1.02rem;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .cloze-item {
+      display: inline-block;
+      margin: 0 2px;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+
+    .cloze-item select {
+      font-size: 0.88rem;
+      padding: 3px 6px;
+      border-color: #a78bfa;
+    }
+
+    /* Profi-Modus: Unmarkierte Wörter anklicken */
+    .word-bank {
+      line-height: 2.1;
+      font-size: 1.05rem;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .w-token {
+      display: inline-block;
+      padding: 2px 6px;
+      margin: 2px 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .w-token:hover {
+      background: #e2e8f0;
+    }
+
+    .w-token.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: #1e40af;
+      font-weight: 600;
+    }
+
+    .w-token.pro-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+
+    .w-token.pro-wrong {
+      background: var(--error-bg) !important;
+      border-color: var(--error) !important;
+      color: #7f1d1d !important;
+      text-decoration: line-through;
+    }
+
+    .w-token.pro-missed {
+      background: #fef9c3 !important;
+      border: 1.5px dashed #ca8a04 !important;
+      color: #854d0e !important;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .legend span {
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .correct {
+      background-color: var(--success-bg) !important;
+      border-left: 4px solid var(--success);
+    }
+
+    .incorrect {
+      background-color: var(--error-bg) !important;
+      border-left: 4px solid var(--error);
+    }
+
+    .cloze-item.correct, .cloze-item.incorrect {
+      border-left: none;
+      border: 1.5px solid;
+    }
+    .cloze-item.correct { border-color: var(--success); }
+    .cloze-item.incorrect { border-color: var(--error); }
+
+    .feedback {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #btn-check {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    #btn-reset {
+      background-color: #e2e8f0;
+      color: var(--text);
+      flex: 0.5;
+    }
+
+    #score-box {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: none;
+      text-align: center;
+    }
+
+    .tip-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Deutsch-Übungstrainer Pro</h1>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-target="sec-pronomen">1. Pronomen einsetzen</button>
+      <button type="button" class="tab-btn" data-target="sec-erkennen">2. Lückentext & Art</button>
+      <button type="button" class="tab-btn" data-target="sec-profi">3. Profi-Suche</button>
+      <button type="button" class="tab-btn" data-target="sec-wortarten">4. Wortarten</button>
+      <button type="button" class="tab-btn" data-target="sec-satzglieder">5. Satzglieder</button>
+    </div>
+  </header>
+
+  <!-- ==================== BEREICH 1: PRONOMEN EINSETZEN ==================== -->
+  <div id="sec-pronomen" class="section active">
+    <div class="card">
+      <h2>1. Personalpronomen</h2>
+      <div class="question" data-answer="ihm">
+        1. Lukas hat Geburtstag. Ich schenke 
+        <select><option value="">-- wählen --</option><option value="ihn">ihn</option><option value="ihm">ihm</option><option value="er">er</option></select> ein Buch.
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="sie">
+        2. Wo sind die Schlüssel? Hast du 
+        <select><option value="">-- wählen --</option><option value="ihnen">ihnen</option><option value="sie">sie</option><option value="es">es</option></select> gesehen?
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="uns">
+        3. Wir gehen ins Kino. Kommst du mit 
+        <select><option value="">-- wählen --</option><option value="wir">wir</option><option value="euch">euch</option><option value="uns">uns</option></select>?
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="ihr">
+        4. Meine Schwester wohnt in Berlin. Ich schreibe <input type="text" placeholder="sie..."> oft Nachrichten. (Dativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="euch">
+        5. Hallo Mia und Leo, wie geht es <input type="text" placeholder="ihr..."> heute? (Dativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="ihn">
+        6. Der neue Film ist super. Hast du <input type="text" placeholder="er..."> schon angeschaut? (Akkusativ)
+        <span class="feedback"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Possessivpronomen</h2>
+      <div class="question" data-answer="seine">
+        7. Paul sucht <input type="text" placeholder="sein..."> Brille. (die Brille, Akkusativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="unserem">
+        8. Wir fahren heute mit <input type="text" placeholder="unser..."> neuen Auto. (das Auto, Dativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="ihren">
+        9. Anna und Tim besuchen am Wochenende <input type="text" placeholder="ihr..."> Opa. (der Opa, Akkusativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="meiner">
+        10. Ich helfe <input type="text" placeholder="mein..."> Mutter beim Kochen. (die Mutter, Dativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="eure">
+        11. Kinder, räumt bitte sofort <input type="text" placeholder="euer..."> Zimmer auf! (die Zimmer, Plural)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="deinen">
+        12. Hast du <input type="text" placeholder="dein..."> Regenschirm wiedergefunden? (der Regenschirm, Akkusativ)
+        <span class="feedback"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Reflexivpronomen</h2>
+      <div class="question" data-answer="mich">
+        13. Ich beeile 
+        <select><option value="">-- wählen --</option><option value="mir">mir</option><option value="mich">mich</option><option value="sich">sich</option></select>, damit ich den Zug nicht verpasse.
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="dir">
+        14. Putzt du 
+        <select><option value="">-- wählen --</option><option value="dich">dich</option><option value="dir">dir</option><option value="euch">euch</option></select> gerade die Zähne?
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="sich">
+        15. Die Kinder freuen 
+        <select><option value="">-- wählen --</option><option value="sich">sich</option><option value="ihnen">ihnen</option><option value="uns">uns</option></select> schon auf die Ferien.
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="mir">
+        16. Ich kaufe <input type="text" placeholder="ich..."> morgen eine neue Jacke. (Dativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="uns">
+        17. Wir treffen <input type="text" placeholder="wir..."> um 18 Uhr vor dem Café. (Akkusativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="euch">
+        18. Habt ihr <input type="text" placeholder="ihr..."> gut über das Thema informiert? (Akkusativ)
+        <span class="feedback"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Demonstrativpronomen</h2>
+      <div class="question" data-answer="diesen">
+        19. Magst du 
+        <select><option value="">-- wählen --</option><option value="dieser">dieser</option><option value="diesem">diesem</option><option value="diesen">diesen</option></select> Kuchen hier oder lieber den anderen?
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="dieselbe">
+        20. Wir gehen jeden Morgen in 
+        <select><option value="">-- wählen --</option><option value="derselbe">derselbe</option><option value="dieselbe">dieselbe</option><option value="dasselbe">dasselbe</option></select> Bäckerei.
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="den">
+        21. Kennst du den Mann dort? – Nein, 
+        <select><option value="">-- wählen --</option><option value="der">der</option><option value="dem">dem</option><option value="den">den</option></select> habe ich noch nie gesehen.
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="dieses">
+        22. Wie findest du <input type="text" placeholder="dies..."> Kleid im Schaufenster? (das Kleid, Akkusativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="jener">
+        23. Auf <input type="text" placeholder="jen..."> Seite des Flusses liegt die Altstadt. (die Seite, Dativ)
+        <span class="feedback"></span>
+      </div>
+      <div class="question" data-answer="demselben">
+        24. Er arbeitet schon seit zehn Jahren in <input type="text" placeholder="derselb..."> Betrieb. (der Betrieb, Dativ)
+        <span class="feedback"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BEREICH 2: PRONOMENART ERKENNEN ==================== -->
+  <div id="sec-erkennen" class="section">
+    <div class="card">
+      <h2>Teil A: Einzelsätze – Welche Pronomenart ist markiert?</h2>
+      <div class="tip-box">
+        <strong>Tipp:</strong> <b>Personal</b> = ersetzt Nomen (ich, ihm) · <b>Possessiv</b> = Besitz (mein, ihr) · <b>Reflexiv</b> = rückbezüglich auf das Subjekt (ich freue <i>mich</i>) · <b>Demonstrativ</b> = hinweisend (dieser, jener, betontes <i>der/den</i>).
+      </div>
+
+      <div class="question" data-answer="reflexiv">
+        1. Nach dem Sport duscht <span class="pronoun-tag">sich</span> Jonas erst einmal kalt.<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="demonstrativ">
+        2. <span class="pronoun-tag">Dieses</span> Fahrrad gehört meiner großen Schwester.<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="possessiv">
+        3. Habt ihr <span class="pronoun-tag">eure</span> Hausaufgaben schon fertig gemacht?<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="personal">
+        4. Der Hund bellt laut, weil <span class="pronoun-tag">er</span> Hunger hat.<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="reflexiv">
+        5. Wir setzen <span class="pronoun-tag">uns</span> auf die Bank im Park.<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="personal">
+        6. Kannst du <span class="pronoun-tag">uns</span> bitte kurz beim Tragen helfen?<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="demonstrativ">
+        7. Wir wohnen schon immer in <span class="pronoun-tag">derselben</span> Straße.<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="possessiv">
+        8. Mein Stift ist leer – darf ich mir <span class="pronoun-tag">deinen</span> kurz leihen?<br>
+        <select><option value="">-- Pronomenart wählen --</option><option value="personal">Personalpronomen</option><option value="possessiv">Possessivpronomen</option><option value="reflexiv">Reflexivpronomen</option><option value="demonstrativ">Demonstrativpronomen</option></select>
+        <span class="feedback"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Teil B: Lückentext-Modus (12 Pronomen im Zusammenhang)</h2>
+      <p>Bestimme in der Geschichte direkt hinter jedem markierten Pronomen die richtige Art:</p>
+
+      <div class="cloze-text">
+        Am Samstagmorgen wachte Lena früh auf. 
+        <span class="cloze-item question" data-answer="personal">
+          <span class="pronoun-tag">Sie</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        freute 
+        <span class="cloze-item question" data-answer="reflexiv">
+          <span class="pronoun-tag">sich</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        riesig, denn heute wollte sie 
+        <span class="cloze-item question" data-answer="possessiv">
+          <span class="pronoun-tag">ihre</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        beste Freundin Mia in der Stadt treffen. Lena zog 
+        <span class="cloze-item question" data-answer="reflexiv">
+          <span class="pronoun-tag">sich</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        schnell an und schnappte 
+        <span class="cloze-item question" data-answer="possessiv">
+          <span class="pronoun-tag">ihren</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        Rucksack. An der Bushaltestelle wartete schon ein Junge. „Fährt 
+        <span class="cloze-item question" data-answer="demonstrativ">
+          <span class="pronoun-tag">dieser</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        Bus zum Marktplatz?“, fragte Lena 
+        <span class="cloze-item question" data-answer="personal">
+          <span class="pronoun-tag">ihn</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>.
+        „Ja, 
+        <span class="cloze-item question" data-answer="demonstrativ">
+          <span class="pronoun-tag">der</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        hält direkt vor dem Rathaus“, antwortete er freundlich. Als Lena ankam, winkte Mia 
+        <span class="cloze-item question" data-answer="personal">
+          <span class="pronoun-tag">ihr</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        schon von Weitem zu. „Schau mal, 
+        <span class="cloze-item question" data-answer="demonstrativ">
+          <span class="pronoun-tag">jenes</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        Café dort drüben hat neuen Erdbeerkuchen!“, rief Mia. „Super, 
+        <span class="cloze-item question" data-answer="personal">
+          <span class="pronoun-tag">wir</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        gönnen 
+        <span class="cloze-item question" data-answer="reflexiv">
+          <span class="pronoun-tag">uns</span>
+          <select><option value="">-- Art --</option><option value="personal">Personal</option><option value="possessiv">Possessiv</option><option value="reflexiv">Reflexiv</option><option value="demonstrativ">Demonstrativ</option></select>
+        </span>
+        jetzt erst einmal ein großes Stück!“
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BEREICH 3: PROFI-MODUS (UNMARKIERT) ==================== -->
+  <div id="sec-profi" class="section">
+    <div class="card">
+      <h2>Profi-Modus: Alle Pronomen im Text finden!</h2>
+      <p>Hier ist <b>nichts</b> markiert. Tippe auf jedes Wort im Text, das ein <b>Personal-, Possessiv-, Reflexiv- oder Demonstrativpronomen</b> ist (Artikel wie <i>der, die, das</i> vor einem Nomen sind <b>keine</b> Pronomen!).</p>
+      
+      <div class="word-bank" id="profi-text">
+        <!-- Text wird per JS in anklickbare Wörter zerlegt -->
+      </div>
+
+      <div class="legend">
+        <span style="background:#dbeafe; border:1px solid #2563eb;">Blau = Deine Auswahl</span>
+        <span style="background:#dcfce7; border:1px solid #16a34a;">Grün = Richtig gefunden</span>
+        <span style="background:#fef9c3; border:1px dashed #ca8a04;">Gelb = Übersehen</span>
+        <span style="background:#fee2e2; border:1px solid #dc2626;">Rot = Kein Pronomen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BEREICH 4: WORTARTEN ==================== -->
+  <div id="sec-wortarten" class="section">
+    <div class="card">
+      <h2>Wortarten bestimmen</h2>
+      <p>Bestimme die Wortart des <span class="highlight">markierten Wortes</span>.</p>
+
+      <div class="question" data-answer="adjektiv">
+        1. Der <span class="highlight">schnelle</span> Gepard jagt durch die Savanne.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="nomen">Nomen</option><option value="verb">Verb</option><option value="adjektiv">Adjektiv</option><option value="adverb">Adverb</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="verb">
+        2. Morgen <span class="highlight">wandern</span> wir auf den höchsten Berg.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="nomen">Nomen</option><option value="verb">Verb</option><option value="adjektiv">Adjektiv</option><option value="präposition">Präposition</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="präposition">
+        3. Die Katze schläft gemütlich <span class="highlight">unter</span> dem Tisch.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="konjunktion">Konjunktion</option><option value="präposition">Präposition</option><option value="adverb">Adverb</option><option value="artikel">Artikel</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="konjunktion">
+        4. Ich bleibe heute zu Hause, <span class="highlight">weil</span> es stark regnet.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="konjunktion">Konjunktion</option><option value="präposition">Präposition</option><option value="pronomen">Pronomen</option><option value="adverb">Adverb</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="nomen">
+        5. Die <span class="highlight">Freundschaft</span> zwischen den beiden hält schon ewig.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="nomen">Nomen</option><option value="adjektiv">Adjektiv</option><option value="verb">Verb</option><option value="adverb">Adverb</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="adverb">
+        6. Wir haben <span class="highlight">gestern</span> einen spannenden Film geschaut.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="adjektiv">Adjektiv</option><option value="adverb">Adverb</option><option value="präposition">Präposition</option><option value="nomen">Nomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="pronomen">
+        7. <span class="highlight">Niemand</span> wusste die Antwort auf diese schwierige Frage.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="artikel">Artikel</option><option value="nomen">Nomen</option><option value="pronomen">Pronomen</option><option value="adverb">Adverb</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="artikel">
+        8. Gibst du mir bitte <span class="highlight">einen</span> Stift aus deiner Federtasche?<br>
+        <select><option value="">-- Wortart wählen --</option><option value="artikel">Artikel</option><option value="präposition">Präposition</option><option value="adjektiv">Adjektiv</option><option value="konjunktion">Konjunktion</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="numerale">
+        9. Im Garten stehen <span class="highlight">drei</span> alte Apfelbäume.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="adverb">Adverb</option><option value="numerale">Numerale (Zahlwort)</option><option value="artikel">Artikel</option><option value="nomen">Nomen</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="adjektiv">
+        10. Der Gepard rennt besonders <span class="highlight">schnell</span>.<br>
+        <select><option value="">-- Wortart wählen --</option><option value="adjektiv">Adjektiv</option><option value="verb">Verb</option><option value="präposition">Präposition</option><option value="konjunktion">Konjunktion</option></select>
+        <span class="feedback"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BEREICH 5: SATZGLIEDER ==================== -->
+  <div id="sec-satzglieder" class="section">
+    <div class="card">
+      <h2>Satzglieder bestimmen</h2>
+      <div class="tip-box">
+        <strong>Fragewörter-Hilfe:</strong> <b>Subjekt</b> = Wer/Was? · <b>Prädikat</b> = Was tut jemand? · <b>Akkusativobjekt</b> = Wen/Was? · <b>Dativobjekt</b> = Wem? · <b>Genitivobjekt</b> = Wessen? · <b>Ort</b> = Wo/Wohin? · <b>Zeit</b> = Wann/Wie lange? · <b>Art & Weise</b> = Wie? · <b>Grund</b> = Warum?
+      </div>
+
+      <div class="question" data-answer="subjekt">
+        1. <span class="highlight">Der kleine Hund</span> bellt laut im Garten.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="subjekt">Subjekt</option><option value="prädikat">Prädikat</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="dativobjekt">Dativobjekt</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="prädikat">
+        2. Am Nachmittag <span class="highlight">liest</span> Maria ein spannendes Buch.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="subjekt">Subjekt</option><option value="prädikat">Prädikat</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="temporalbestimmung">Adverbiale Bestimmung der Zeit</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="akkusativobjekt">
+        3. Der Bäcker backt <span class="highlight">frische Brötchen</span>.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="subjekt">Subjekt</option><option value="dativobjekt">Dativobjekt</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="genitivobjekt">Genitivobjekt</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="dativobjekt">
+        4. Die Lehrerin erklärt <span class="highlight">den Schülern</span> die Aufgabe.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="dativobjekt">Dativobjekt</option><option value="subjekt">Subjekt</option><option value="lokalbestimmung">Adverbiale Bestimmung des Ortes</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="lokalbestimmung">
+        5. Die Kinder spielen <span class="highlight">auf dem Spielplatz</span>.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="temporalbestimmung">Adverbiale Bestimmung der Zeit</option><option value="lokalbestimmung">Adverbiale Bestimmung des Ortes</option><option value="modalbestimmung">Adverbiale Bestimmung der Art und Weise</option><option value="dativobjekt">Dativobjekt</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="temporalbestimmung">
+        6. <span class="highlight">Pünktlich um acht Uhr</span> beginnt der Unterricht.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="temporalbestimmung">Adverbiale Bestimmung der Zeit</option><option value="lokalbestimmung">Adverbiale Bestimmung des Ortes</option><option value="kausalbestimmung">Adverbiale Bestimmung des Grundes</option><option value="subjekt">Subjekt</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="modalbestimmung">
+        7. Der Sportler lief <span class="highlight">mit großer Anstrengung</span> ins Ziel.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="kausalbestimmung">Adverbiale Bestimmung des Grundes</option><option value="modalbestimmung">Adverbiale Bestimmung der Art und Weise</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="prädikat">Prädikat</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="kausalbestimmung">
+        8. <span class="highlight">Wegen des starken Sturms</span> fielen viele Züge aus.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="temporalbestimmung">Adverbiale Bestimmung der Zeit</option><option value="kausalbestimmung">Adverbiale Bestimmung des Grundes</option><option value="dativobjekt">Dativobjekt</option><option value="subjekt">Subjekt</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="genitivobjekt">
+        9. Das Gericht gedachte <span class="highlight">der Opfer</span>.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="genitivobjekt">Genitivobjekt</option><option value="dativobjekt">Dativobjekt</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="subjekt">Subjekt</option></select>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="question" data-answer="subjekt">
+        10. Im Sommer schmeckt <span class="highlight">kühles Wassereis</span> besonders gut.<br>
+        <select><option value="">-- Satzglied wählen --</option><option value="akkusativobjekt">Akkusativobjekt</option><option value="subjekt">Subjekt</option><option value="dativobjekt">Dativobjekt</option><option value="modalbestimmung">Adverbiale Bestimmung der Art und Weise</option></select>
+        <span class="feedback"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div id="score-box"></div>
+  <div class="btn-group">
+    <button type="button" id="btn-check" class="action-btn">Antworten prüfen</button>
+    <button type="button" id="btn-reset" class="action-btn">Reset</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+    const btnCheck = document.getElementById('btn-check');
+    const btnReset = document.getElementById('btn-reset');
+    const scoreBox = document.getElementById('score-box');
+
+    // Profi-Text aufbauen ([Wort|1] = Pronomen, [Wort|0] = kein Pronomen)
+    const profiWords = [
+      ["Tim",0], ["und",0], ["seine",1], ["Schwester",0], ["Clara",0], ["packen",0], ["ihre",1], ["Koffer.",0],
+      ["„Hast",0], ["du",1], ["deinen",1], ["Reisepass",0], ["eingepackt?“,",0], ["fragt",0], ["er",1], ["sie.",1],
+      ["„Ja,",0], ["ich",1], ["habe",0], ["ihn",1], ["gerade",0], ["in",0], ["meine",1], ["Tasche",0], ["gesteckt.“,",0], ["antwortet",0], ["sie.",1],
+      ["Danach",0], ["beeilen",0], ["sie",1], ["sich,",1], ["weil",0], ["der",0], ["Zug",0], ["gleich",0], ["abfahrt.",0],
+      ["Am",0], ["Bahnhof",0], ["treffen",0], ["sie",1], ["ihren",1], ["Onkel.",0],
+      ["„Dieser",1], ["Bahnsteig",0], ["ist",0], ["richtig,“,",0], ["sagt",0], ["er",1], ["und",0], ["hilft",0], ["ihnen",1], ["mit",0], ["dem",0], ["Gepäck.",0],
+      ["„Wir",1], ["freuen",0], ["uns",1], ["schon",0], ["sehr",0], ["auf",0], ["den",0], ["Urlaub",0], ["bei",0], ["euch!“,",1], ["rufen",0], ["die",0], ["Kinder.",0]
+    ];
+
+    const profiContainer = document.getElementById('profi-text');
+    profiWords.forEach(([word, isPronoun]) => {
+      const span = document.createElement('span');
+      span.className = 'w-token';
+      span.textContent = word;
+      span.dataset.pronoun = isPronoun;
+      span.addEventListener('click', () => {
+        span.classList.remove('pro-correct', 'pro-wrong', 'pro-missed');
+        span.classList.toggle('selected');
+      });
+      profiContainer.appendChild(span);
+      profiContainer.appendChild(document.createTextNode(' '));
+    });
+
+    // Tab-Wechsel
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+        scoreBox.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Antworten prüfen
+    btnCheck.addEventListener('click', () => {
+      const activeSection = document.querySelector('.section.active');
+
+      // Spezial-Auswertung für Profi-Modus
+      if (activeSection.id === 'sec-profi') {
+        const tokens = activeSection.querySelectorAll('.w-token');
+        let foundCorrect = 0;
+        let totalPronouns = 0;
+        let wrongClicks = 0;
+
+        tokens.forEach(t => {
+          const isPronoun = t.dataset.pronoun === '1';
+          const isSelected = t.classList.contains('selected');
+          t.classList.remove('pro-correct', 'pro-wrong', 'pro-missed');
+
+          if (isPronoun) totalPronouns++;
+
+          if (isPronoun && isSelected) {
+            t.classList.add('pro-correct');
+            foundCorrect++;
+          } else if (!isPronoun && isSelected) {
+            t.classList.add('pro-wrong');
+            wrongClicks++;
+          } else if (isPronoun && !isSelected) {
+            t.classList.add('pro-missed');
+          }
+        });
+
+        scoreBox.style.display = 'block';
+        scoreBox.textContent = `Gefunden: ${foundCorrect} von ${totalPronouns} Pronomen · Falsche Klicks: ${wrongClicks}`;
+        return;
+      }
+
+      // Standard-Auswertung für alle anderen Tabs
+      const questions = activeSection.querySelectorAll('.question');
+      let score = 0;
+
+      questions.forEach(q => {
+        const correctAnswer = q.dataset.answer.toLowerCase();
+        const inputEl = q.querySelector('select, input');
+        const feedbackEl = q.querySelector('.feedback');
+        const userAnswer = inputEl.value.trim().toLowerCase();
+
+        q.classList.remove('correct', 'incorrect');
+
+        if (userAnswer === correctAnswer) {
+          q.classList.add('correct');
+          if (feedbackEl) {
+            feedbackEl.textContent = '✓ Richtig!';
+            feedbackEl.style.color = '#16a34a';
+          }
+          score++;
+        } else {
+          q.classList.add('incorrect');
+          let displayAnswer = q.dataset.answer;
+          if (inputEl.tagName === 'SELECT') {
+            const matchOpt = Array.from(inputEl.options).find(o => o.value === correctAnswer);
+            if (matchOpt) displayAnswer = matchOpt.textContent;
+          }
+          if (feedbackEl) {
+            feedbackEl.textContent = `✗ Richtig wäre: "${displayAnswer}"`;
+            feedbackEl.style.color = '#dc2626';
+          }
+        }
+      });
+
+      const percentage = Math.round((score / questions.length) * 100);
+      scoreBox.style.display = 'block';
+      scoreBox.textContent = `Ergebnis: ${score} von ${questions.length} richtig (${percentage} %)`;
+    });
+
+    // Zurücksetzen
+    btnReset.addEventListener('click', () => {
+      const activeSection = document.querySelector('.section.active');
+
+      if (activeSection.id === 'sec-profi') {
+        activeSection.querySelectorAll('.w-token').forEach(t => {
+          t.classList.remove('selected', 'pro-correct', 'pro-wrong', 'pro-missed');
+        });
+        scoreBox.style.display = 'none';
+        return;
+      }
+
+      const questions = activeSection.querySelectorAll('.question');
+      questions.forEach(q => {
+        q.classList.remove('correct', 'incorrect');
+        q.querySelector('select, input').value = '';
+        const fb = q.querySelector('.feedback');
+        if (fb) fb.textContent = '';
+      });
+      scoreBox.style.display = 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
