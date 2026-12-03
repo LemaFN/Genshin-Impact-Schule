@@ -1,72 +1,920 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Genshin by Lema - Page 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Comprehensive World and Lore of Teyvat — Extended Archive</title>
+    <style>
+        :root {
+            --bg-primary: #121214;
+            --bg-secondary: #19191d;
+            --bg-card: #1e1e24;
+            --bg-glass: rgba(28, 28, 34, 0.78);
+            --gold-main: #d4a843;
+            --gold-bright: #f2c96b;
+            --gold-dim: #9e7b2f;
+            --gold-badge-bg: #d4a843;
+            --gold-badge-text: #121214;
+            --text-main: #e2e2e6;
+            --text-muted: #9e9ea8;
+            --border-subtle: rgba(212, 168, 67, 0.25);
+            --border-strong: rgba(212, 168, 67, 0.65);
+            --abyss-accent: #7b61ff;
+            --celestia-accent: #6ec6ff;
+            --crimson-accent: #e05a5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 168, 67, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(123, 97, 255, 0.05) 0%, transparent 45%);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.72;
+            padding: 20px 16px 80px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Top Back Button (Matching Screenshot Style) */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #25252b;
+            color: #d4d4dc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #303038;
+            border-color: var(--gold-main);
+            color: var(--gold-bright);
+        }
+
+        .archive-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* Header */
+        header.hero {
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .page-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--gold-main);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 14px;
+        }
+
+        .intro-text {
+            color: var(--text-main);
+            font-size: 0.98rem;
+            max-width: 85ch;
+        }
+
+        /* Inline Gold Highlight Pills (Matching Screenshot) */
+        .hl {
+            display: inline-block;
+            background-color: var(--gold-badge-bg);
+            color: var(--gold-badge-text);
+            font-weight: 700;
+            font-size: 0.88em;
+            padding: 0px 7px;
+            border-radius: 5px;
+            line-height: 1.45;
+            margin: 0 1px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        .hl-abyss {
+            background-color: #3d2e7c;
+            color: #e3dcff;
+            border: 1px solid rgba(123, 97, 255, 0.5);
+        }
+
+        .hl-celestia {
+            background-color: #1f4866;
+            color: #d8f1ff;
+            border: 1px solid rgba(110, 198, 255, 0.5);
+        }
+
+        /* Sticky Chapter Navigation & Search */
+        .nav-panel {
+            position: sticky;
+            top: 12px;
+            z-index: 50;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(15, 15, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9px;
+            padding: 9px 14px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-main);
+        }
+
+        .chapter-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chapter-link {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 5px 11px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-link:hover {
+            color: var(--gold-bright);
+            border-color: var(--border-subtle);
+            background: rgba(212, 168, 67, 0.1);
+        }
+
+        /* Chapter Sections */
+        section.chapter {
+            margin-bottom: 46px;
+            scroll-margin-top: 115px;
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .chapter-num {
+            background: rgba(212, 168, 67, 0.14);
+            color: var(--gold-main);
+            border: 1px solid var(--border-strong);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .chapter-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-main);
+        }
+
+        .lore-block {
+            margin-bottom: 18px;
+            font-size: 0.97rem;
+            color: var(--text-main);
+        }
+
+        /* Cards & Grids for Deeper Lore */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .lore-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-left: 3px solid var(--gold-main);
+            border-radius: 10px;
+            padding: 18px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .lore-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+        }
+
+        .lore-card.abyss {
+            border-left-color: var(--abyss-accent);
+        }
+
+        .lore-card.celestia {
+            border-left-color: var(--celestia-accent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .card-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .card-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .card-body {
+            font-size: 0.92rem;
+            color: #d6d6de;
+        }
+
+        /* Expandable Accordion Details */
+        details.lore-accordion {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        details.lore-accordion summary {
+            padding: 14px 18px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        details.lore-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.lore-accordion summary::after {
+            content: "+";
+            font-size: 1.25rem;
+            color: var(--gold-main);
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+
+        details.lore-accordion[open] summary::after {
+            content: "−";
+        }
+
+        .accordion-content {
+            padding: 0 18px 18px;
+            font-size: 0.93rem;
+            color: var(--text-main);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 14px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border-strong);
+            margin-top: 16px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold-main);
+            border: 2px solid var(--bg-primary);
+            box-shadow: 0 0 8px var(--gold-main);
+        }
+
+        .timeline-era {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--gold-main);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 2px 0 6px;
+        }
+
+        /* In-Game Scripture Quote Box */
+        .scripture-box {
+            background: linear-gradient(145deg, #1b1a17, #16161a);
+            border: 1px solid var(--gold-dim);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 16px 0;
+            font-style: italic;
+            color: #e9dfb8;
+            position: relative;
+        }
+
+        .scripture-source {
+            display: block;
+            margin-top: 10px;
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold-main);
+            text-align: right;
+        }
+
+        /* Harbingers Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        table.lore-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--bg-card);
+        }
+
+        table.lore-table th {
+            background: rgba(212, 168, 67, 0.15);
+            color: var(--gold-bright);
+            text-align: left;
+            padding: 12px 14px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        table.lore-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        table.lore-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Footer Box (Matching Screenshot Style) */
+        .footer-box {
+            margin-top: 44px;
+            border: 1.5px solid var(--gold-main);
+            border-radius: 10px;
+            padding: 18px 22px;
+            background: rgba(212, 168, 67, 0.04);
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .hidden-by-search {
+            display: none !important;
+        }
+    </style>
 </head>
 <body>
 
-<h1>Welcome to Page 2:</h1>
-<h2>The Comprehensive World and Lore of Teyvat</h2>
+<div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="index.html" class="back-btn">← Übersicht</a>
+        <span class="archive-meta">Irminsul Archive • Classification: Forbidden &amp; Historical</span>
+    </div>
 
-<p>Teyvat is a fantastical continent ruled by the Seven Archons. Each nation represents a specific element and is shaped by its own unique philosophy, culture, and governing ideals.</p>
+    <!-- Hero Header -->
+    <header class="hero">
+        <h1 class="page-title">Welcome to Page 2:</h1>
+        <h2 class="page-subtitle">The Comprehensive World &amp; Deep Lore of Teyvat</h2>
+        <p class="intro-text">
+            <span class="hl">Teyvat</span> is far more than a fantastical continent ruled by the <span class="hl">Seven Archons</span>. Beneath its vibrant elemental nations lies an ancient, layered history of cosmic usurpation, fallen celestial civilizations, Dragon Sovereigns, forbidden knowledge from the <span class="hl hl-abyss">Abyss</span>, and the eternal memories recorded within the silver branches of <span class="hl">Irminsul</span>.
+        </p>
+    </header>
 
-<p>Your journey traditionally begins in <mark>Mondstadt</mark>, the City of Freedom and Wind, protected by the Anemo Archon, Barbatos. However, absolute freedom also invites challenges from external threats like the Fatui and roaming monsters.</p>
+    <!-- Sticky Navigation & Live Search -->
+    <nav class="nav-panel" aria-label="Chapter Navigation">
+        <div class="search-row">
+            <input type="text" id="loreSearch" class="search-input" placeholder="Search Lore (e.g. Khaenri'ah, Phanes, Lumine, Dottore, Dragon Sovereigns, Irminsul)...">
+        </div>
+        <div class="chapter-links">
+            <a href="#chapter-1" class="chapter-link">I. Creation &amp; Cosmology</a>
+            <a href="#chapter-2" class="chapter-link">II. The Seven Nations</a>
+            <a href="#chapter-3" class="chapter-link">III. Forbidden Lore &amp; Khaenri'ah</a>
+            <a href="#chapter-4" class="chapter-link">IV. Factions &amp; Descenders</a>
+            <a href="#chapter-5" class="chapter-link">V. Chronology of Teyvat</a>
+            <a href="#chapter-6" class="chapter-link">VI. Sacred Scriptures</a>
+        </div>
+    </nav>
 
-<p>Next lies <mark>Liyue</mark>, the Nation of Contracts and Commerce, led by the Geo Archon, Rex Lapis (Morax). Here, the economy and society thrive on solemn contracts, rich history, and the eternal balance of trade and tradition.</p>
+    <!-- ========================================================= -->
+    <!-- CHAPTER I: COSMOLOGY & CREATION MYTH                      -->
+    <!-- ========================================================= -->
+    <section id="chapter-1" class="chapter searchable-section">
+        <div class="chapter-header">
+            <span class="chapter-num">Chapter I</span>
+            <h3 class="chapter-title">Cosmology, The Primordial One &amp; The Old World</h3>
+        </div>
 
-<p>In <mark>Inazuma</mark>, the pursuit of Eternity reigns supreme. Governed by the Electro Archon, the nation was long isolated from the rest of the world by violent thunderstorms in an effort to remain unchanging and stable.</p>
+        <p class="lore-block">
+            Long before humans walked the surface of <span class="hl">Teyvat</span>, the world belonged entirely to the <span class="hl">Seven Dragon Sovereigns</span>, elemental rulers of unimaginable power who governed the Light Realm. Everything changed when the <span class="hl hl-celestia">Primordial One</span> (known in ancient texts as <span class="hl">Phanes</span>) descended from beyond the firmament.
+        </p>
 
-<p>Moving onward to <mark>Sumeru</mark>, you enter the Nation of Wisdom and Knowledge. Dominated by the great Akademiya, information is strictly regulated and valued above all else—until the <mark>Traveler</mark> helps usher in a new era of truth.</p>
+        <div class="grid-2">
+            <article class="lore-card celestia searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">Phanes &amp; The Four Shades</h4>
+                    <span class="card-tag">Cosmology</span>
+                </div>
+                <div class="card-meta">Origin: The First Descender • Realm: Celestia</div>
+                <p class="card-body">
+                    Using an eggshell to separate the microcosm of Teyvat from the outer cosmos, <span class="hl">Phanes</span> created four shining shades of itself—including <span class="hl">Istaroth</span>, the Ruler of Time, and the <span class="hl">Ruler of Death</span> (Ronova). Together, they waged a forty-year war against the Seven Sovereigns, reshaping the planet to support humanity.
+                </p>
+            </article>
 
-<p>The fiery nation of <mark>Natlan</mark> is the Land of War, characterized by an ongoing, courageous struggle against the Abyss. Its people live in deep solidarity, drawing their strength from fierce camaraderie, passion, and sacrifice.</p>
+            <article class="lore-card celestia searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">The Second Who Came &amp; Divine Nails</h4>
+                    <span class="card-tag">Cataclysm</span>
+                </div>
+                <div class="card-meta">Event: The War of Funerary Flame</div>
+                <p class="card-body">
+                    When a second throne descended from the heavens, a cataclysmic war shattered the unified civilization. To mend the torn fabric of the world and suppress <span class="hl hl-abyss">Forbidden Knowledge</span>, <span class="hl hl-celestia">Celestia</span> cast down massive <span class="hl">Divine Nails</span>—destroying ancient realms like <span class="hl">Sal Vindagnyr</span> (Dragonspine) and <span class="hl">The Chasm</span>.
+                </p>
+            </article>
 
-<p>Further north lies <mark>Fontaine</mark>, the Nation of Justice, Hydro, and machinery, where culture revolves around trials, the Opera Epiclese, and complex prophecies regarding the fate of its citizens.</p>
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">The Three Moon Sisters &amp; Seelies</h4>
+                    <span class="card-tag">Mythology</span>
+                </div>
+                <div class="card-meta">Aria • Sonnet • Canon</div>
+                <p class="card-body">
+                    In the primordial night sky, three Moon Sisters ruled in rotation until disaster turned them against one another, leaving only one pale corpse in the sky. Their loyal messengers, the magnificent <span class="hl">Seelie</span> race, were cursed after an ancestor fell in love with a traveler from afar, degenerating into the silent wisps that guide adventurers today.
+                </p>
+            </article>
 
-<p>Operating behind the scenes across all nations is the shadowy organization known as the <mark>Fatui</mark>. Commanded by the mysterious Cryo Archon (the Tsaritsa) from the icy realm of <mark>Snezhnaya</mark>, their ultimate goal is to rebel against the Heavenly Principles.</p>
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">Irminsul &amp; The Ley Lines</h4>
+                    <span class="card-tag">World System</span>
+                </div>
+                <div class="card-meta">Root Network of Memories</div>
+                <p class="card-body">
+                    <span class="hl">Irminsul</span> is the colossal, silver-white tree rooted deep within Teyvat's earth. Every memory, soul, and historical event is absorbed into the <span class="hl">Ley Lines</span>. Altering information inside Irminsul rewrites the collective memory of all native beings—though <span class="hl">Descenders</span> remain immune to its revisions.
+                </p>
+            </article>
+        </div>
+    </section>
 
-<h3>The Hidden Chapter: Khaenri'ah</h3>
+    <!-- ========================================================= -->
+    <!-- CHAPTER II: THE SEVEN NATIONS & ARCHONS                   -->
+    <!-- ========================================================= -->
+    <section id="chapter-2" class="chapter searchable-section">
+        <div class="chapter-header">
+            <span class="chapter-num">Chapter II</span>
+            <h3 class="chapter-title">The Seven Nations, Ideals &amp; Divine Thrones</h3>
+        </div>
 
-<p>Beyond the borders of the nations ruled by the Seven lies <mark>Khaenri'ah</mark>, an underground realm entirely devoid of a god. Despite lacking the presence of an Archon, Khaenri'ah boasted an unimaginably advanced civilization powered by brilliant technology and alchemy.</p>
+        <p class="lore-block">
+            Following the brutal <span class="hl">Archon War</span> two thousand years ago, seven victors ascended to claim the <span class="hl">Gnoses</span>—divine chess pieces connected directly to <span class="hl hl-celestia">Celestia</span>. Each nation embodies a distinct element, philosophy, and hidden historical scar.
+        </p>
 
-<p>However, a catastrophic cataclysm 500 years ago destroyed the civilization, plunging the realm into ruin and turning its people into monsters or cursed immortals. Remnants of this fallen kingdom, such as the <mark>Abyss Order</mark> and the surviving citizens, now seek vengeance against the gods and the divine order of Teyvat.</p>
+        <div class="grid-2">
+            <!-- Mondstadt -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">1. Mondstadt — City of Freedom</h4>
+                    <span class="card-tag">Anemo</span>
+                </div>
+                <div class="card-meta">Archon: Barbatos (Venti) • Sovereign: Dvalin (Associated)</div>
+                <p class="card-body">
+                    Once trapped beneath the freezing gales of <span class="hl">Decarabian</span>, Mondstadt was liberated by a nameless bard and a tiny wind spirit who became <span class="hl">Barbatos</span>. Choosing to rule without ruling, Venti sleeps for centuries, leaving governance to the <span class="hl">Knights of Favonius</span>—while secrets of the <span class="hl">Thousand Winds</span> and <span class="hl">Istaroth</span> linger in the ruins of Old Mondstadt.
+                </p>
+            </article>
 
-<div class="gold-box">
-  That was a deeper look into the lore of Teyvat and Khaenri'ah! Discover even more directly in-game or by visiting the <a href="https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki" target="_blank">Genshin Impact Wiki</a>.
+            <!-- Liyue -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">2. Liyue — Nation of Contracts</h4>
+                    <span class="card-tag">Geo</span>
+                </div>
+                <div class="card-meta">Archon: Morax / Rex Lapis (Zhongli) • Sovereign: Azhdaha</div>
+                <p class="card-body">
+                    The oldest and most prosperous harbor of Teyvat, forged by <span class="hl">Morax</span> and the <span class="hl">Adepti</span> amidst fallen gods sealed beneath <span class="hl">Guyun Stone Forest</span>. After 3,700 years, Rex Lapis staged his own assassination to test whether humanity and the <span class="hl">Liyue Qixing</span> could stand without divine guidance, trading his Gnosis in a secret contract with the Tsaritsa.
+                </p>
+            </article>
+
+            <!-- Inazuma -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">3. Inazuma — Realm of Eternity</h4>
+                    <span class="card-tag">Electro</span>
+                </div>
+                <div class="card-meta">Archon: Beelzebul (Raiden Ei) • Twin: Baal (Makoto)</div>
+                <p class="card-body">
+                    Traumatized by the death of her twin sister <span class="hl">Makoto</span> during the cataclysm 500 years ago, <span class="hl">Raiden Ei</span> sought unchanging Eternity by sealing her consciousness inside the <span class="hl">Plane of Euthymia</span> and leaving an autonomous puppet to enforce the <span class="hl">Sakoku</span> and <span class="hl">Vision Hunt Decrees</span>—until the <span class="hl">Traveler</span> challenged her will.
+                </p>
+            </article>
+
+            <!-- Sumeru -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">4. Sumeru — Land of Wisdom</h4>
+                    <span class="card-tag">Dendro</span>
+                </div>
+                <div class="card-meta">Archon: Buer (Nahida) • Predecessor: Rukkhadevata • Sovereign: Apep</div>
+                <p class="card-body">
+                    Divided between lush rainforests and the scorched <span class="hl">Great Red Sand</span> of King Deshret, Sumeru is home to the <span class="hl">Akademiya</span> and the guardian of <span class="hl">Irminsul</span>. To purge the corruption of Forbidden Knowledge forever, <span class="hl">Greater Lord Rukkhadevata</span> erased her very existence from the world's memory, leaving <span class="hl">Nahida</span> as the sole Dendro Archon.
+                </p>
+            </article>
+
+            <!-- Fontaine -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">5. Fontaine — Nation of Justice</h4>
+                    <span class="card-tag">Hydro</span>
+                </div>
+                <div class="card-meta">Archon: Focalors (Furina) • Sovereign: Neuvillette</div>
+                <p class="card-body">
+                    Built upon high plateaus and clockwork technology powered by <span class="hl">Indemnitium</span>, Fontaine lived under an inescapable prophecy: its people would dissolve into the <span class="hl">Primordial Sea</span>. In a 500-year deception, <span class="hl">Focalors</span> separated her divinity from her human body (<span class="hl">Furina</span>) and executed herself to destroy the Hydro Archon's throne, returning full authority to the Hydro Dragon <span class="hl">Neuvillette</span>.
+                </p>
+            </article>
+
+            <!-- Natlan -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">6. Natlan — Nation of War &amp; Flame</h4>
+                    <span class="card-tag">Pyro</span>
+                </div>
+                <div class="card-meta">Archon: Haborym (Mavuika) • System: The Night Kingdom</div>
+                <p class="card-body">
+                    Unlike other nations, Natlan's Archon is a mortal human ascended through the <span class="hl">Pilgrimage of the Return of the Sacred Flame</span>. Bound by the <span class="hl">Wayob</span> and the <span class="hl">Ode of Resurrection</span>, the six tribes fight an endless, generational war against the <span class="hl hl-abyss">Abyss</span>, aided by ancient Dragon technology and the shattered sky above.
+                </p>
+            </article>
+
+            <!-- Snezhnaya -->
+            <article class="lore-card searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">7. Snezhnaya — Land of Eternal Winter</h4>
+                    <span class="card-tag">Cryo</span>
+                </div>
+                <div class="card-meta">Archon: The Tsaritsa • Military: The Fatui</div>
+                <p class="card-body">
+                    Ruled by the enigmatic <span class="hl">Tsaritsa</span>, a goddess of love whose heart hardened after the tragedy 500 years ago. From the freezing Zapolyarny Palace, she commands the <span class="hl">Fatui</span> and the Eleven Harbingers to gather all seven <span class="hl">Gnoses</span> in order to burn away the old world and wage open war against the <span class="hl hl-celestia">Heavenly Principles</span>.
+                </p>
+            </article>
+
+            <!-- Nod-Krai -->
+            <article class="lore-card abyss searchable-item">
+                <div class="card-header">
+                    <h4 class="card-title">8. Nod-Krai — The Autonomous Frontier</h4>
+                    <span class="card-tag">Ancient Power</span>
+                </div>
+                <div class="card-meta">Location: Southern Edge of Snezhnaya • Power: Pre-Elemental</div>
+                <p class="card-body">
+                    A lawless, autonomous borderland on the southern fringe of <span class="hl">Snezhnaya</span> where factions from across Teyvat converge. Its inhabitants wield a mysterious, ancient power that predates the <span class="hl">Seven Elements</span>—closely tied to the remnants of the three fallen moons and the <span class="hl">Voynich Guild</span>.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER III: FORBIDDEN LORE & KHAENRI'AH                  -->
+    <!-- ========================================================= -->
+    <section id="chapter-3" class="chapter searchable-section">
+        <div class="chapter-header">
+            <span class="chapter-num">Chapter III</span>
+            <h3 class="chapter-title">The Hidden Chapters: Khaenri'ah &amp; Fallen Realms</h3>
+        </div>
+
+        <p class="lore-block">
+            Beyond the gaze of the Seven lies <span class="hl">Khaenri'ah</span>—an underground kingdom built entirely by human hands, proud to exist without gods. Yet their pursuit of <span class="hl">Khemia</span> (the Art of Alchemy) and Abyssal power triggered the greatest disaster in Teyvat's recorded history.
+        </p>
+
+        <details class="lore-accordion searchable-item" open>
+            <summary>The Eclipse Dynasty &amp; The Five Sinners of Khaenri'ah</summary>
+            <div class="accordion-content">
+                <p>
+                    During the reign of King Irmin, Khaenri'ah tapped into boundless Abyssal energy. Rather than saving their homeland when disaster struck, five of the nation's greatest prodigies divided the transcendent power among themselves, becoming world-shaking entities known as the <span class="hl hl-abyss">Five Sinners</span>:
+                </p>
+                <br>
+                <p>
+                    • <strong>Rhinedottir ("Gold"):</strong> Master of Khemia, creator of <span class="hl">Albedo</span>, <span class="hl">Durin</span>, and the Rifthounds, and a member of the Hexenzirkel.<br>
+                    • <strong>Surtalogi ("The Foul"):</strong> Master of Skirk and wielder of cosmic swordsmanship.<br>
+                    • <strong>Vedrfolnir ("The Visionary"):</strong> The blind prophet who inspired the founding of the <span class="hl hl-abyss">Abyss Order</span>.<br>
+                    • <strong>Hroptatyr ("The Wise")</strong> &amp; <strong>Rerir ("Rächer of Solnari"):</strong> The remaining two transcendent figures who abandoned their people to pursue godlike transcendence.
+                </p>
+            </div>
+        </details>
+
+        <details class="lore-accordion searchable-item">
+            <summary>The Cataclysm (500 Years Ago) &amp; The Curse of the Wilderness</summary>
+            <div class="accordion-content">
+                <p>
+                    When monsters of the Abyss poured out of Khaenri'ah across all seven nations, <span class="hl hl-celestia">Celestia</span> intervened mercilessly. Pure-blooded Khaenri'ahns—such as <span class="hl">Dainsleif</span>, <span class="hl">Pierro</span>, and <span class="hl">Capitano</span>—were afflicted with the <span class="hl">Curse of Immortality</span>, forced to watch their bodies and minds erode endlessly without ever finding the release of death. Those of mixed blood were transformed into <span class="hl">Hilichurls</span> and Abyssal creatures.
+                </p>
+            </div>
+        </details>
+
+        <details class="lore-accordion searchable-item">
+            <summary>Enkanomiya &amp; The Forbidden Book "Before Sun and Moon"</summary>
+            <div class="accordion-content">
+                <p>
+                    Sunk beneath <span class="hl">Watatsumi Island</span> during the war against the Second Who Came, the people of <span class="hl">Enkanomiya</span> survived in perpetual darkness illuminated only by the artificial sun <span class="hl">Dainichi Mikoshi</span>. Their serpent god <span class="hl">Orobashi</span> accidentally read the forbidden history <em>Before Sun and Moon</em>—learning that the gods of Celestia were foreign invaders—and was sentenced to death by Celestia for knowing the truth.
+                </p>
+            </div>
+        </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER IV: FACTIONS, HARBINGERS & DESCENDERS             -->
+    <!-- ========================================================= -->
+    <section id="chapter-4" class="chapter searchable-section">
+        <div class="chapter-header">
+            <span class="chapter-num">Chapter IV</span>
+            <h3 class="chapter-title">Cosmic Forces, Descenders &amp; The Fatui Harbingers</h3>
+        </div>
+
+        <p class="lore-block">
+            The fate of Teyvat is pulled between three major pillars: the rigid order of <span class="hl hl-celestia">Celestia</span>, the vengeful rebellion of the <span class="hl">Fatui</span>, and the <span class="hl hl-abyss">Abyss Order</span>—led by the Traveler <span class="hl">Lumine's</span> lost twin brother, who seeks to engulf the thrones of the gods using the <span class="hl">Loom of Fate</span>.
+        </p>
+
+        <div class="lore-card searchable-item" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <h4 class="card-title">The Four Descenders (Outlanders Beyond Teyvat's Fate)</h4>
+                <span class="card-tag">Cosmic Classification</span>
+            </div>
+            <p class="card-body">
+                Beings whose wills can rival an entire world and who are not bound by Teyvat's laws:<br>
+                <strong>1st Descender:</strong> The Primordial One (<span class="hl">Phanes</span>).<br>
+                <strong>2nd Descender:</strong> The Second Who Came (who waged war against Phanes).<br>
+                <strong>3rd Descender:</strong> Whose remains were divided into the seven <span class="hl">Gnoses</span>.<br>
+                <strong>4th Descender:</strong> The Traveler (<span class="hl">Lumine</span>), who arrived from beyond the stars—while her twin brother was curiously recorded inside <span class="hl">Irminsul</span> as a native of Teyvat.
+            </p>
+        </div>
+
+        <h4 style="color: var(--gold-bright); margin-bottom: 8px;">The Eleven Fatui Harbingers (Ranked by Strength)</h4>
+        <div class="table-wrapper searchable-item">
+            <table class="lore-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Title &amp; Name</th>
+                        <th>Lore Significance &amp; Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Director</strong></td>
+                        <td>Pierro (The Jester)</td>
+                        <td>Former royal mage of Khaenri'ah; first Harbinger and founder of the Fatui.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 1</strong></td>
+                        <td>Il Capitano (The Captain)</td>
+                        <td>Thrain of Khaenri'ah; possesses power rivaling the gods despite 500 years of decay.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 2</strong></td>
+                        <td>Il Dottore (The Doctor)</td>
+                        <td>Zandik; exiled Akademiya scholar who created segments of himself across different ages.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 3</strong></td>
+                        <td>Columbina (Damselette)</td>
+                        <td>Mysterious angelic being; top three Harbingers possess power comparable to gods.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 4</strong></td>
+                        <td>Arlecchino (The Knave)</td>
+                        <td>Peruere; bearer of the Balemoon Bloodfire and director of the House of the Hearth.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 5</strong></td>
+                        <td>Pulcinella (The Rooster)</td>
+                        <td>Mayor of Snezhnaya; master strategist overseeing domestic politics.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 6</strong></td>
+                        <td>Scaramouche (The Balladeer)</td>
+                        <td>Kunikuzushi; prototype puppet created by Raiden Ei, later erased himself from Irminsul.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 7</strong></td>
+                        <td>Sandrone (Marionette)</td>
+                        <td>Obsessed with automatons and Khaenri'ahn ruin machinery.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 8</strong></td>
+                        <td>La Signora (The Fair Lady)</td>
+                        <td>Rosalyne-Kruzchka Lohefalter, the Crimson Witch of Flames; slain by the Raiden Shogun.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 9</strong></td>
+                        <td>Pantalone (Regrator)</td>
+                        <td>Richest man in Snezhnaya; seeks to overturn Mora and the global financial system.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 10</strong></td>
+                        <td>Unknown / Vacant</td>
+                        <td>Shrouded in secrecy within the Fatui hierarchy.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No. 11</strong></td>
+                        <td>Tartaglia (Childe)</td>
+                        <td>Ajax; youngest Harbinger, trained in the Abyss by Skirk, wielder of Foul Legacy.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER V: CHRONOLOGY OF TEYVAT                           -->
+    <!-- ========================================================= -->
+    <section id="chapter-5" class="chapter searchable-section">
+        <div class="chapter-header">
+            <span class="chapter-num">Chapter V</span>
+            <h3 class="chapter-title">Chronology of Teyvat: From Primordial Dawn to Present</h3>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item searchable-item">
+                <div class="timeline-era">Era I • The Light Realm</div>
+                <div class="timeline-heading">Age of the Seven Dragon Sovereigns</div>
+                <p class="lore-block">Nibelung, the Dragon King, leads the primordial dragons across a world of pure elemental energy before the arrival of Celestia.</p>
+            </div>
+
+            <div class="timeline-item searchable-item">
+                <div class="timeline-era">Era II • The Unified Civilization</div>
+                <div class="timeline-heading">Arrival of Phanes &amp; The Seelie Dynasty</div>
+                <p class="lore-block">Humanity flourishes in a single unified culture under the direct guidance of celestial envoys, until the Second Who Came ignites the War of Funerary Flame and Divine Nails fall from the sky.</p>
+            </div>
+
+            <div class="timeline-item searchable-item">
+                <div class="timeline-era">Era III • ~3,700 – 2,000 Years Ago</div>
+                <div class="timeline-heading">The Archon War &amp; The Fall of Remuria / Deshret</div>
+                <p class="lore-block">Countless gods clash for the seven divine seats. Guizhong falls in Liyue, Decarabian is overthrown in Mondstadt, King Deshret unleashes Forbidden Knowledge in the desert, and the seven original Archons ascend.</p>
+            </div>
+
+            <div class="timeline-item searchable-item">
+                <div class="timeline-era">Era IV • 500 Years Ago</div>
+                <div class="timeline-heading">The Cataclysm of Khaenri'ah</div>
+                <p class="lore-block">The Eclipse Dynasty collapses. Makoto, Rukkhadevata, Egeria, and countless heroes perish. The Tsaritsa severs ties with Celestia and forms the Fatui.</p>
+            </div>
+
+            <div class="timeline-item searchable-item">
+                <div class="timeline-era">Era V • The Present Journey</div>
+                <div class="timeline-heading">Awakening of Lumine &amp; The Loom of Fate</div>
+                <p class="lore-block">Separated from her twin by the Sustainer of Heavenly Principles, <span class="hl">Lumine</span> awakens alongside <span class="hl">Paimon</span>, traveling through the seven nations to uncover the truth of this world before the final confrontation with Celestia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER VI: SACRED SCRIPTURES & ARCHIVE EXCERPTS          -->
+    <!-- ========================================================= -->
+    <section id="chapter-6" class="chapter searchable-section">
+        <div class="chapter-header">
+            <span class="chapter-num">Chapter VI</span>
+            <h3 class="chapter-title">In-Game Scriptures &amp; Forbidden Texts</h3>
+        </div>
+
+        <div class="scripture-box searchable-item">
+            “The Primordial One, having defeated the seven terrifying sovereigns, created heaven and earth for our sake. That Creator has not yet returned, and the doors of the heavens remain sealed.”
+            <span class="scripture-source">— Before Sun and Moon (Byakuyakoku Collection, Vol. II)</span>
+        </div>
+
+        <div class="scripture-box searchable-item">
+            “The sky is fake. The stars, the moon, and the constellations that dictate human destiny are merely projections woven across a false firmament.”
+            <span class="scripture-source">— Unreconciled Stars &amp; Il Dottore's Revelations</span>
+        </div>
+
+        <div class="scripture-box searchable-item">
+            “We have always had enough time to catch up. So go—travel across Teyvat, reach the end of your journey, and see with your own eyes what kind of world this truly is.”
+            <span class="scripture-source">— The Abyss Twin to Lumine ("We Will Be Reunited")</span>
+        </div>
+    </section>
+
+    <!-- Footer Callout Box (Matching Original Page) -->
+    <footer class="footer-box">
+        That was an expanded deep-dive into the cosmology, nations, factions, and hidden history of <strong>Teyvat</strong> and <strong>Khaenri'ah</strong>. Discover even more directly in-game or by exploring the <span class="hl">Irminsul</span> archives and the Genshin Impact Wiki.
+    </footer>
 </div>
 
-<style>
-  body {
-    background-color: #121212;
-    color: #FFFFFF;
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    line-height: 1.6;
-  }
-  h1, h2, h3 {
-    color: #D4AF37;
-  }
-  .gold-box {
-    border: 3px solid #D4AF37; 
-    padding: 20px;
-    border-radius: 8px; 
-    margin-top: 30px;
-  }
-  mark {
-    background-color: #D4AF37;
-    color: #121212;
-    padding: 2px 4px;
-    border-radius: 3px;
-    font-weight: bold;
-  }
-  a {
-    color: #D4AF37;
-    text-decoration: none;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-</style>
+<script>
+    // Live Search Filter across all Lore Cards, Accordions, Table Rows & Timeline Items
+    const searchInput = document.getElementById('loreSearch');
+    const searchableItems = document.querySelectorAll('.searchable-item');
+
+    searchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+
+        searchableItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (!query || text.includes(query)) {
+                item.classList.remove('hidden-by-search');
+            } else {
+                item.classList.add('hidden-by-search');
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
